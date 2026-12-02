@@ -75,6 +75,7 @@ SRCS += ${P}/host.c \
 	${P}/suite_vcon.c \
 	${P}/suite_vcon_vllp.c \
 	${P}/suite_vllp.c \
+	${P}/suite_vllp_idle.c \
 	${P}/suite_vllp_frames.c \
 	${P}/suite_vllp_client.c \
 	${P}/suite_vllp_xcheck.c \
