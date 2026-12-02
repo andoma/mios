@@ -389,6 +389,8 @@ vllp_refresh_local_flow_status(vllp_t *v)
 static pbuf_t *
 vllp_tx_ack(vllp_t *v, pbuf_t *pb)
 {
+  // Before the allocation: a keepalive without a buffer must come back
+  net_timer_arm(&v->ack_timer, clock_get() + 1000000);
   if(pb == NULL) {
     pb = pbuf_make(v->tx_headroom, 0);
     if(pb == NULL)
@@ -407,8 +409,6 @@ vllp_tx_ack(vllp_t *v, pbuf_t *pb)
   vllp_append_crc(v->crc_IV, pkt, 3);
 
   dsig_emit_pbuf(v->txid, pb);
-
-  net_timer_arm(&v->ack_timer, clock_get() + 1000000);
   return NULL;
 }
 
